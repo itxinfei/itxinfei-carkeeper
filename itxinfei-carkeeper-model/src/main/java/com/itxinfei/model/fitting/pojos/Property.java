@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * property
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("chilCategory_property")

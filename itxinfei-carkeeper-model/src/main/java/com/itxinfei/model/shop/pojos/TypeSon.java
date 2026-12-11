@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * typeSon
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("service_type_son")

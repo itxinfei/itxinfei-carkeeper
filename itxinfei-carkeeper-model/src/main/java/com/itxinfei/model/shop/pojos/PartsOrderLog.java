@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * partsOrderLog
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("tb_part_order_log")

@@ -13,7 +13,7 @@ import java.util.Date;
  * <p>
  * article
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("tb_article")

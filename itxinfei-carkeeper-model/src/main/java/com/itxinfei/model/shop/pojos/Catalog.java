@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * catalog
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("service_catalog")

@@ -13,7 +13,7 @@ import java.util.Date;
  * <p>
  * blogCategory
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("tb_blog_category")

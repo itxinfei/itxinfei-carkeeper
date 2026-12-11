@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * shopImags
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("tb_shop_imags")

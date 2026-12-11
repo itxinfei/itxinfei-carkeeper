@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * brand
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("fitting_brand")

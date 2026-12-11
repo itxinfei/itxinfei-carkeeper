@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * car
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("tb_car")

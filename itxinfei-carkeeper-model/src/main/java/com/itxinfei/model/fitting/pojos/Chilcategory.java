@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * chilcategory
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("fitting_chilCategory")

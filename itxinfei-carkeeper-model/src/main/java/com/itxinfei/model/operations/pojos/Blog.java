@@ -14,7 +14,7 @@ import java.util.Date;
  * <p>
  * blog
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("tb_blog")

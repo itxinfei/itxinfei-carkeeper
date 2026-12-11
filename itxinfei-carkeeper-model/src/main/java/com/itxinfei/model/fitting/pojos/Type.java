@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * property
  * </p>
- * @author itheima
+ * @author itxinfei
  */
 @Data
 @TableName("fitting_type")
