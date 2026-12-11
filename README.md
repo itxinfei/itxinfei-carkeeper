@@ -1,6 +1,6 @@
 # 心飞养车
 
-汽车后市场微服务练习项目（课程整理，归档保留，不再更新）。
+心飞汽车后市场微服务项目（归档保留，后续随统一基线升级）。
 
 - 服务：`carkeeper-apis`、`carkeeper-user`、`carkeeper-order`、`carkeeper-shop`、`carkeeper-fitting`、`carkeeper-search`、`carkeeper-comment`、`carkeeper-operations`、`carkeeper-systeam`、`carkeeper-systeamGateway`
 - 公共模块：`carkeeper-common`、`carkeeper-model`、`carkeeper-feign`、`carkeeper-utils`、`carkeeper-basic`
@@ -8,7 +8,7 @@
 
 ## 联系
 
-课程整理与练习代码，仅作参考；有疑问可以直接找我：
+心飞系列项目之一，持续维护与迭代；有问题欢迎直接交流：
 
 - 邮箱：[747011882@qq.com](mailto:747011882@qq.com)
 - QQ：747011882 · QQ 群：[661543188](https://qm.qq.com/cgi-bin/qm/qr?k=gNgch-wCkfUu-QbI7DZSudrax2BN7vY0)
