@@ -11,21 +11,21 @@
 
     <version>1.0-SNAPSHOT</version>
     <modules>
-        <module>xf-carkeeper-common</module>
-        <module>xf-carkeeper-utils</module>
-        <module>xf-carkeeper-apis</module>
-        <module>xf-carkeeper-model</module>
-        <module>xf-carkeeper-feign</module>
-        <module>xf-carkeeper-basic</module>
-        <module>xf-carkeeper-shop</module>
-        <module>xf-carkeeper-search</module>
-        <module>xf-carkeeper-fitting</module>
-        <module>xf-carkeeper-order</module>
-        <module>xf-carkeeper-user</module>
-        <module>xf-carkeeper-operations</module>
-        <module>xf-carkeeper-systeam</module>
-        <module>xf-carkeeper-systeamGateway</module>
-        <module>xf-carkeeper-comment</module>
+        <module>itxinfei-carkeeper-common</module>
+        <module>itxinfei-carkeeper-utils</module>
+        <module>itxinfei-carkeeper-apis</module>
+        <module>itxinfei-carkeeper-model</module>
+        <module>itxinfei-carkeeper-feign</module>
+        <module>itxinfei-carkeeper-basic</module>
+        <module>itxinfei-carkeeper-shop</module>
+        <module>itxinfei-carkeeper-search</module>
+        <module>itxinfei-carkeeper-fitting</module>
+        <module>itxinfei-carkeeper-order</module>
+        <module>itxinfei-carkeeper-user</module>
+        <module>itxinfei-carkeeper-operations</module>
+        <module>itxinfei-carkeeper-systeam</module>
+        <module>itxinfei-carkeeper-systeamGateway</module>
+        <module>itxinfei-carkeeper-comment</module>
     </modules>
 
     <!-- 继承Spring boot工程 -->
@@ -79,22 +79,22 @@
         <dependencies>
             <!--内部依赖工程-->
             <dependency>
-                <artifactId>xf-carkeeper-apis</artifactId>
+                <artifactId>itxinfei-carkeeper-apis</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>xf-carkeeper-common</artifactId>
+                <artifactId>itxinfei-carkeeper-common</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>xf-carkeeper-model</artifactId>
+                <artifactId>itxinfei-carkeeper-model</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <artifactId>xf-carkeeper-utils</artifactId>
+                <artifactId>itxinfei-carkeeper-utils</artifactId>
                 <groupId>com.itxinfei</groupId>
                 <version>${project.version}</version>
             </dependency>
