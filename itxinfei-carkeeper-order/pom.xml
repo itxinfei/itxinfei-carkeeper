@@ -3,23 +3,23 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>xf-carkeeper</artifactId>
+        <artifactId>itxinfei-carkeeper</artifactId>
         <groupId>com.itxinfei</groupId>
         <version>1.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>xf-carkeeper-order</artifactId>
+    <artifactId>itxinfei-carkeeper-order</artifactId>
 <dependencies>
     <dependency>
         <groupId>com.itxinfei</groupId>
-        <artifactId>xf-carkeeper-common</artifactId>
+        <artifactId>itxinfei-carkeeper-common</artifactId>
         <version>1.0-SNAPSHOT</version>
     </dependency>
 
     <dependency>
         <groupId>com.itxinfei</groupId>
-        <artifactId>xf-carkeeper-apis</artifactId>
+        <artifactId>itxinfei-carkeeper-apis</artifactId>
         <version>1.0-SNAPSHOT</version>
     </dependency>
 
@@ -41,16 +41,21 @@
 
     <dependency>
         <groupId>com.itxinfei</groupId>
-        <artifactId>xf-carkeeper-feign</artifactId>
+        <artifactId>itxinfei-carkeeper-feign</artifactId>
         <version>1.0-SNAPSHOT</version>
     </dependency>
 
     <dependency>
         <groupId>com.itxinfei</groupId>
-        <artifactId>xf-carkeeper-seata</artifactId>
+        <artifactId>itxinfei-carkeeper-seata</artifactId>
         <version>1.0-SNAPSHOT</version>
     </dependency>
 
-</dependencies>
+        <!-- MyBatis-Plus（版本由父 POM 统一管理） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>

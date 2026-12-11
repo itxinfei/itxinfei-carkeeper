@@ -7,7 +7,7 @@ import com.itxinfei.model.shop.dtos.StoreDto;
 import com.itxinfei.model.shop.pojos.Store;
 import org.springframework.web.multipart.MultipartFile;
 
-import jakarta.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public interface StoreService extends IService<Store> {

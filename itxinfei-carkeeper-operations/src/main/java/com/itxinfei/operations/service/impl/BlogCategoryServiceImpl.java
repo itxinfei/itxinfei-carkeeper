@@ -113,7 +113,7 @@ public class BlogCategoryServiceImpl extends ServiceImpl<BlogCategoryMapper, Blo
         }
         LambdaQueryWrapper<Blog> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Blog::getBlogCategoryId,id);
-        Integer count = blogMapper.selectCount(wrapper);
+        Long count = blogMapper.selectCount(wrapper);
         if (count > 0){
             throw new CustomException(AppHttpCodeEnum.FILE_DELETE_ERROR);
         }

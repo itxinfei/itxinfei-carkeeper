@@ -3,34 +3,34 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>xf-carkeeper</artifactId>
+        <artifactId>itxinfei-carkeeper</artifactId>
         <groupId>com.itxinfei</groupId>
         <version>1.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>xf-carkeeper-operations</artifactId>
+    <artifactId>itxinfei-carkeeper-operations</artifactId>
 
     <dependencies>
         <!-- 引入依赖模块 -->
         <dependency>
             <groupId>com.itxinfei</groupId>
-            <artifactId>xf-carkeeper-apis</artifactId>
+            <artifactId>itxinfei-carkeeper-apis</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.itxinfei</groupId>
-            <artifactId>xf-carkeeper-model</artifactId>
+            <artifactId>itxinfei-carkeeper-model</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.itxinfei</groupId>
-            <artifactId>xf-carkeeper-common</artifactId>
+            <artifactId>itxinfei-carkeeper-common</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.itxinfei</groupId>
-            <artifactId>xf-carkeeper-stater</artifactId>
+            <artifactId>itxinfei-carkeeper-stater</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
 
@@ -47,8 +47,13 @@
 
         <dependency>
             <groupId>com.itxinfei</groupId>
-            <artifactId>xf-carkeeper-feign</artifactId>
+            <artifactId>itxinfei-carkeeper-feign</artifactId>
             <version>1.0-SNAPSHOT</version>
+        </dependency>
+            <!-- MyBatis-Plus（版本由父 POM 统一管理） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
         </dependency>
     </dependencies>
 </project>

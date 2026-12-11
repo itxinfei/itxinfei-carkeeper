@@ -50,7 +50,7 @@ public class AppJwtUtil {
      * @param token
      * @return
      */
-    private static Jws<Claims> getJws(String token) {
+    public static Jws<Claims> getJws(String token) {
         return Jwts.parser()
                 .verifyWith(generalKey())
                 .build()

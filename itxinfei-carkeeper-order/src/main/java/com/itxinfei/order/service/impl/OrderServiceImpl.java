@@ -104,7 +104,7 @@ public class OrderServiceImpl extends ServiceImpl<OrderMapper, Order> implements
 
         //大于等于一天前日期
         queryWrapper.ge(Order::getCreateDate, date);
-        Integer notDateCount = orderMapper.selectCount(queryWrapper);
+        Long notDateCount = orderMapper.selectCount(queryWrapper);
 
 
         //4 当前页在过期订单分页内
