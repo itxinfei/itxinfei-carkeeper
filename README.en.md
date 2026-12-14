@@ -2,7 +2,7 @@
 
 [中文](README.md) · English
 
-Microservice practice project for the car aftermarket domain. Archived — kept for reference, no longer updated.
+Microservice system for the car aftermarket domain, actively maintained and upgraded with the unified baseline.
 
 ## Services
 

@@ -1,6 +1,6 @@
 # 心飞养车
 
-心飞汽车后市场微服务项目（归档保留，后续随统一基线升级）。
+心飞汽车后市场微服务项目，持续维护，随统一技术基线升级。
 
 - 服务：`carkeeper-apis`、`carkeeper-user`、`carkeeper-order`、`carkeeper-shop`、`carkeeper-fitting`、`carkeeper-search`、`carkeeper-comment`、`carkeeper-operations`、`carkeeper-systeam`、`carkeeper-systeamGateway`
 - 公共模块：`carkeeper-common`、`carkeeper-model`、`carkeeper-feign`、`carkeeper-utils`、`carkeeper-basic`
