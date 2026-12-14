@@ -3,7 +3,7 @@ package com.itxinfei.fitting.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.file.service.FileStorageService;
 import com.itxinfei.fitting.mapper.BrandMapper;
 import com.itxinfei.fitting.service.BrandService;

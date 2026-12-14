@@ -1,6 +1,6 @@
 package com.itxinfei.operations.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.model.common.dtos.ResponseResult;
 import com.itxinfei.model.fitting.dtos.DirectoryDto;
 import com.itxinfei.model.operations.dtos.BlogDto;

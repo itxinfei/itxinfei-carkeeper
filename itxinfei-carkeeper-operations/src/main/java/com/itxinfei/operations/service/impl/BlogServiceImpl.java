@@ -11,7 +11,7 @@ import com.itxinfei.operations.service.BlogService;
 import com.itxinfei.model.operations.pojos.Blog;
 import com.itxinfei.model.common.dtos.ResponseResult;
 import com.itxinfei.model.common.enums.AppHttpCodeEnum;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;

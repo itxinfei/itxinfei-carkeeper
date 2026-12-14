@@ -1,7 +1,7 @@
 package com.itxinfei.shop.service;
 
 import com.itxinfei.model.store.pojos.StoreDetail;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 /**
  * <p>

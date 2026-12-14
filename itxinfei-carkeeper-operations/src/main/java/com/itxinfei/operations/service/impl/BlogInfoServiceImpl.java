@@ -1,6 +1,6 @@
 package com.itxinfei.operations.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.itxinfei.model.common.dtos.PageResponseResult;
 import com.itxinfei.model.common.dtos.ResponseResult;
 import com.itxinfei.model.common.enums.AppHttpCodeEnum;

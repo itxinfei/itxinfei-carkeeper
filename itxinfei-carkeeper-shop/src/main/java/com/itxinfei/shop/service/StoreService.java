@@ -1,13 +1,13 @@
 package com.itxinfei.shop.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.model.common.dtos.ResponseResult;
 import com.itxinfei.model.shop.dtos.StoreAuthDto;
 import com.itxinfei.model.shop.dtos.StoreDto;
 import com.itxinfei.model.shop.pojos.Store;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public interface StoreService extends IService<Store> {

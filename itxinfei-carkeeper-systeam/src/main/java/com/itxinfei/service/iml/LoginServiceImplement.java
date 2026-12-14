@@ -1,7 +1,7 @@
 package com.itxinfei.service.iml;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.collect.Maps;
 import com.itxinfei.mapper.LoginMapper;
 import com.itxinfei.model.common.dtos.ResponseResult;

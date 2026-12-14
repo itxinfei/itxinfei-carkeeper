@@ -1,6 +1,6 @@
 package com.itxinfei.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.model.common.dtos.PageResponseResult;
 import com.itxinfei.model.common.dtos.ResponseResult;
 import com.itxinfei.model.systeam.dto.SyDeparmentDto;

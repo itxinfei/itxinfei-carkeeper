@@ -32,34 +32,37 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.1.5.RELEASE</version>
+        <version>4.0.10</version>
+        <relativePath/>
     </parent>
     <properties>
         <!-- 项目源码及编译输出的编码 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <!-- 项目编译JDK版本 -->
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <java.version>25</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
 
-        <!-- 依赖包版本管理 -->
-        <spring.boot.version>2.1.5.RELEASE</spring.boot.version>
+        <!-- 依赖包版本管理（版本号以部署手册 §2 定版为准） -->
         <commons.io.version>2.6</commons.io.version>
         <commons.codec.version>1.12</commons.codec.version>
-        <lombok.version>1.18.8</lombok.version>
-        <mysql.version>5.1.46</mysql.version>
-        <mybatis.version>3.5.1</mybatis.version>
-        <mybatis.spring.version>2.0.1</mybatis.spring.version>
-        <mybatis.plus.version>3.5.5</mybatis.plus.version>
+        <mybatis.version>3.5.19</mybatis.version>
+        <mybatis.spring.version>3.0.5</mybatis.spring.version>
+        <mybatis.plus.version>3.5.18.1</mybatis.plus.version>
         <lang3.version>3.5</lang3.version>
         <pagehelper.version>1.2.3</pagehelper.version>
         <jsoup.version>1.24.1</jsoup.version>
         <jwt.version>0.13.0</jwt.version>
-        <fastjson.version>1.2.58</fastjson.version>
-        <fastjson.dataformat.version>2.9.9</fastjson.dataformat.version>
+        <!-- fastjson2 兼容包：坐标不变、版本升 2.0.66，包名仍是 com.alibaba.fastjson（部署手册 §2） -->
+        <fastjson.version>2.0.66</fastjson.version>
         <spring.jwt.version>1.0.9.RELEASE</spring.jwt.version>
-        <spring.boot.admin.version>2.1.6</spring.boot.admin.version>
-        <spring.cloud.version>Greenwich.RELEASE</spring.cloud.version>
+        <!-- Boot Admin 4.0 线最高 4.0.4（Boot 4.0 只能 4.0.x） -->
+        <spring.boot.admin.version>4.0.4</spring.boot.admin.version>
+        <!-- Spring Cloud 与 Alibaba 对齐 Boot 4.0.10 定版 -->
+        <spring.cloud.version>2025.1.5</spring.cloud.version>
+        <com.alibaba.cloud>2025.1.0.0</com.alibaba.cloud>
         <curator.version>4.2.0</curator.version>
         <hanlp.version>portable-1.3.4</hanlp.version>
         <fastdfs.version>1.26.5</fastdfs.version>
@@ -69,12 +72,9 @@
         <elasticsearch.version>7.2.0</elasticsearch.version>
         <ali.core.version>4.5.3</ali.core.version>
         <ali.green.version>3.4.1</ali.green.version>
-        <kafka.version>2.2.7.RELEASE</kafka.version>
-        <kafka.client.version>2.0.1</kafka.client.version>
         <reflections.version>0.9.11</reflections.version>
         <swagger.version>2.9.2</swagger.version>
-        <knife4j.version>2.0.2</knife4j.version>
-        <com.alibaba.cloud>2.1.0.RELEASE</com.alibaba.cloud>
+        <knife4j.version>4.5.0</knife4j.version>
         <xxl.job.version>2.2.0</xxl.job.version>
     </properties>
     <dependencies>
@@ -87,7 +87,6 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -121,42 +120,13 @@
                 <artifactId>spring-security-jwt</artifactId>
                 <version>${spring.jwt.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>org.reflections</groupId>
                 <artifactId>reflections</artifactId>
                 <version>${reflections.version}</version>
             </dependency>
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-web</artifactId>
-                <!-- 排除默认的logback日志，使用log4j-->
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.springframework.boot</groupId>
-                        <artifactId>spring-boot-starter-logging</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>org.slf4j</groupId>
-                        <artifactId>slf4j-log4j12</artifactId>
-                    </exclusion>
-                </exclusions>
-                <version>${spring.boot.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter</artifactId>
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.springframework.boot</groupId>
-                        <artifactId>spring-boot-starter-logging</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>org.slf4j</groupId>
-                        <artifactId>slf4j-log4j12</artifactId>
-                    </exclusion>
-                </exclusions>
-                <version>${spring.boot.version}</version>
-            </dependency>
+            <!-- log4j2 排除 logback 的版本由 spring-boot-starter-log4j2 提供，不再显式管理 web/starter 条目 -->
             <!--Apache 工具包包-->
             <dependency>
                 <groupId>commons-io</groupId>
@@ -176,8 +146,8 @@
             </dependency>
             <!-- Mysql 数据库 -->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
                 <version>${mysql.version}</version>
             </dependency>
             <dependency>
@@ -201,11 +171,23 @@
                 <artifactId>jsoup</artifactId>
                 <version>${jsoup.version}</version>
             </dependency>
-            <!-- jwt -->
+            <!-- jwt 0.13 拆分为三件套 -->
             <dependency>
                 <groupId>io.jsonwebtoken</groupId>
-                <artifactId>jjwt</artifactId>
+                <artifactId>jjwt-api</artifactId>
                 <version>${jwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jwt.version}</version>
+                <scope>runtime</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jwt.version}</version>
+                <scope>runtime</scope>
             </dependency>
             <!-- fastjson -->
             <dependency>
@@ -213,15 +195,11 @@
                 <artifactId>fastjson</artifactId>
                 <version>${fastjson.version}</version>
             </dependency>
+            <!-- aliyun OSS：git 历史即未管理（原构建即缺版本），版本取本机 .m2 实证 3.18.5 -->
             <dependency>
-                <groupId>com.fasterxml.jackson.dataformat</groupId>
-                <artifactId>jackson-dataformat-cbor</artifactId>
-                <version>${fastjson.dataformat.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.fasterxml.jackson.dataformat</groupId>
-                <artifactId>jackson-dataformat-xml</artifactId>
-                <version>${fastjson.dataformat.version}</version>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>3.18.5</version>
             </dependency>
             <!-- spring colud -->
             <dependency>
@@ -297,34 +275,12 @@
                 <artifactId>elasticsearch</artifactId>
                 <version>${elasticsearch.version}</version>
             </dependency>
-            <!-- kafkfa -->
-            <dependency>
-                <groupId>org.springframework.kafka</groupId>
-                <artifactId>spring-kafka</artifactId>
-                <version>${kafka.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.kafka</groupId>
-                <artifactId>kafka-streams</artifactId>
-                <version>${kafka.client.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <artifactId>connect-json</artifactId>
-                        <groupId>org.apache.kafka</groupId>
-                    </exclusion>
-                </exclusions>
-            </dependency>
-
-            <dependency>
-                <groupId>org.apache.kafka</groupId>
-                <artifactId>kafka-clients</artifactId>
-                <version>${kafka.client.version}</version>
-            </dependency>
             <dependency>
                 <groupId>com.github.xiaoymin</groupId>
-                <artifactId>knife4j-spring-boot-starter</artifactId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
                 <version>${knife4j.version}</version>
             </dependency>
+            <!-- springfox 2.9.2：common/model/shop 仍在引用（代码未用 springfox，仅 pom 依赖），保留管理条目 -->
             <dependency>
                 <groupId>io.springfox</groupId>
                 <artifactId>springfox-swagger2</artifactId>
@@ -337,7 +293,24 @@
             </dependency>
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+                <version>${mybatis.plus.version}</version>
+            </dependency>
+            <!-- mybatis-plus 3.5.7+ 分页 SQL 解析独立构件 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis.plus.version}</version>
+            </dependency>
+            <!-- mybatis-plus 3.5.18 拆包：IService/ServiceImpl 在 spring 模块 -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring</artifactId>
+                <version>${mybatis.plus.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-extension</artifactId>
                 <version>${mybatis.plus.version}</version>
             </dependency>
             <!-- xxl-job -->
@@ -376,10 +349,16 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.7.0</version>
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
+                    <!-- JDK 25 下 lombok 需显式注解处理器路径 -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
         </plugins>

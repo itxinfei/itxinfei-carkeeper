@@ -1,6 +1,5 @@
 package com.itxinfei.utils.common;
 
-import javax.swing.border.TitledBorder;
 import java.text.NumberFormat;
 import java.util.Locale;
 

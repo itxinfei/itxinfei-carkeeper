@@ -1,6 +1,6 @@
 package com.itxinfei.shop.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.itxinfei.model.order.dtos.PartAndOrderDto;
 import com.itxinfei.model.shop.pojos.Part;
 
