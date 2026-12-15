@@ -57,11 +57,11 @@ mybatis-plus:
 
 file:
   oss:
-    bucket-name: jasonmotcrlleadnews
-    access-key-id: LTAI4G9SLvwMoT9obMXn7BkR
-    access-key-secret: JcniBfcfT6pSsuQnCOXN3EWI8KZVt8
+    bucket-name: ${ALIYUN_OSS_BUCKET:}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
     endpoint: oss-cn-shanghai.aliyuncs.com
-    web-site: https://jasonmotcrlleadnews.oss-cn-shanghai.aliyuncs.com/
+    web-site: ${ALIYUN_OSS_ENDPOINT:}
     proxy-username: aliyun-sdk-java
     socket-timeout: 10000
     idle-connection-time: 10000

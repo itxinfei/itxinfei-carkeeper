@@ -18,11 +18,11 @@ spring:
 #OSS配置
 file:
   oss:
-    bucket-name: baima117
-    access-key-id: LTAI4G9rWvzXUg8BhLP8doSd
-    access-key-secret: Q9YQhOxgcwyQTjad6JjGuytiMNwC43
+    bucket-name: ${ALIYUN_OSS_BUCKET:}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
     endpoint: oss-cn-shanghai.aliyuncs.com
-    web-site: https://baima117.oss-cn-shanghai.aliyuncs.com/
+    web-site: ${ALIYUN_OSS_ENDPOINT:}
     proxy-username: aliyun-sdk-java
     socket-timeout: 10000
     idle-connection-time: 10000

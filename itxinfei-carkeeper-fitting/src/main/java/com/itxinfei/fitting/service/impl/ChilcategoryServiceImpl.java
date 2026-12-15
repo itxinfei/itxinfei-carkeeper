@@ -143,8 +143,8 @@ public class ChilcategoryServiceImpl extends ServiceImpl<ChilcategoryMapper, Chi
 
     /**
      * 图片上传
-     *      LTAI4GJN6MV9vns2FYytcXf7
-     *      wrn39wDurM6A81nMWVsLRmbHOuwV2Q
+     *      ${ALIYUN_ACCESS_KEY_ID:}
+     *      ${ALIYUN_ACCESS_KEY_SECRET:}
      * @param file
      * @return
      */

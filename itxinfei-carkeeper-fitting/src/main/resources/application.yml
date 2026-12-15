@@ -41,9 +41,9 @@ mybatis-plus:
 #OSS配置
 file:
   oss:
-    bucket-name: carkeeper
-    access-key-id: LTAI4GJN6MV9vns2FYytcXf7
-    access-key-secret: wrn39wDurM6A81nMWVsLRmbHOuwV2Q
+    bucket-name: ${ALIYUN_OSS_BUCKET:}
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
     endpoint: oss-cn-shanghai.aliyuncs.com
     web-site: https://carkeeper.oss-cn-shanghai.aliyuncs.com/
     proxy-username: aliyun-sdk-java

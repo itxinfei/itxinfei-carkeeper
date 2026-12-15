@@ -21,7 +21,7 @@ public class SmsUtils {
      */
     public static void validUserTelephone(String phoneNumbers,String param) {
         try {
-            DefaultProfile profile = DefaultProfile.getProfile("cn-shanghai", "LTAI4G92Tch3XciwFVTr16JE", "akp9rLHmbNSTc1pBrtyUpoPQMWjV4n");
+            DefaultProfile profile = DefaultProfile.getProfile("cn-shanghai", "YOUR_ALIYUN_ACCESS_KEY_ID", "YOUR_ALIYUN_ACCESS_KEY_SECRET");
             IAcsClient client = new DefaultAcsClient(profile);
 
             CommonRequest request = new CommonRequest();
@@ -45,7 +45,7 @@ public class SmsUtils {
 
 
     public static void orderSuccessMessage(String phoneNumbers,String param) {
-        DefaultProfile profile = DefaultProfile.getProfile("cn-shanghai", "LTAI4G92Tch3XciwFVTr16JE", "akp9rLHmbNSTc1pBrtyUpoPQMWjV4n");
+        DefaultProfile profile = DefaultProfile.getProfile("cn-shanghai", "YOUR_ALIYUN_ACCESS_KEY_ID", "YOUR_ALIYUN_ACCESS_KEY_SECRET");
         IAcsClient client = new DefaultAcsClient(profile);
 
         CommonRequest request = new CommonRequest();
@@ -68,6 +68,6 @@ public class SmsUtils {
 
     //1234
     public static void main(String[] args) throws ClientException {
-        SmsUtils.orderSuccessMessage("15565656529","9876");
+        SmsUtils.orderSuccessMessage("YOUR_PHONE_NUMBER","9876");
     }
 }
