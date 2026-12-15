@@ -32,7 +32,7 @@
   </g>
   <g>
     <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#94A3B8" letter-spacing="2">中间件与存储</text>
+    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#94A3B8" letter-spacing="2">关键组件</text>
     <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Nacos 注册与配置</text>
     <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Seata 分布式事务</text>
     <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">OpenFeign 服务调用</text>
@@ -40,7 +40,7 @@
   </g>
   <g>
     <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
-    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#94A3B8" letter-spacing="2">中间件与存储</text>
+    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#94A3B8" letter-spacing="2">工程规模</text>
     <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
     <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">10 个业务服务</text>
     <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
