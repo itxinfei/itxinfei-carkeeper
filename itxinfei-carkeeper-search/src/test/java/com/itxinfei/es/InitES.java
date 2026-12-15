@@ -6,11 +6,7 @@ import com.itxinfei.model.es.pojo.CatalogVo;
 import com.itxinfei.model.shop.dtos.CatalogDto;
 import com.itxinfei.search.SearchApplication;
 import com.itxinfei.search.mapper.CatalogMapper;
-import org.elasticsearch.action.bulk.BulkRequest;
-import org.elasticsearch.action.index.IndexRequest;
-import org.elasticsearch.client.RequestOptions;
-import org.elasticsearch.client.RestHighLevelClient;
-import org.elasticsearch.common.xcontent.XContentType;
+import co.elastic.clients.elasticsearch.ElasticsearchClient;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
-import java.util.Collections;
+import java.io.StringReader;
 import java.util.List;
 
 @SpringBootTest(classes = SearchApplication.class)
@@ -26,7 +22,7 @@ import java.util.List;
 public class InitES {
 
     @Autowired
-    RestHighLevelClient client;
+    ElasticsearchClient client;
 
     @Autowired
     CatalogMapper catalogMapper;
@@ -40,12 +36,13 @@ public class InitES {
             List<CatalogVo> catalog = catalogMapper.findCatalog(new CatalogDto(), a, size);
             if (catalog.size() > 0){
 
-                BulkRequest bulk = new BulkRequest("table");
-
                 for (CatalogVo catalogVo : catalog) {
-                    bulk.add(new IndexRequest().id(catalogVo.getId().toString()).source(JSON.toJSONString(catalogVo), XContentType.JSON));
+                    client.index(i -> i
+                            .index("table")
+                            .id(catalogVo.getId().toString())
+                            .withJson(new StringReader(JSON.toJSONString(catalogVo)))
+                    );
                 }
-                client.bulk(bulk, RequestOptions.DEFAULT);
                 a+=size;
             }else{
                 break;

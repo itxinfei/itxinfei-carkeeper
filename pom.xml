@@ -46,12 +46,11 @@
         <maven.compiler.release>25</maven.compiler.release>
 
         <!-- 依赖包版本管理（版本号以部署手册 §2 定版为准） -->
-        <commons.io.version>2.6</commons.io.version>
-        <commons.codec.version>1.12</commons.codec.version>
+        <commons.io.version>2.22.0</commons.io.version>
+        <commons.codec.version>1.18.0</commons.codec.version>
         <mybatis.version>3.5.19</mybatis.version>
         <mybatis.spring.version>3.0.5</mybatis.spring.version>
         <mybatis.plus.version>3.5.18.1</mybatis.plus.version>
-        <lang3.version>3.5</lang3.version>
         <pagehelper.version>1.2.3</pagehelper.version>
         <jsoup.version>1.24.1</jsoup.version>
         <jwt.version>0.13.0</jwt.version>
@@ -69,8 +68,9 @@
         <baidu.version>4.11.1</baidu.version>
         <junit.version>4.12</junit.version>
         <searchbox.version>6.3.1</searchbox.version>
-        <elasticsearch.version>7.2.0</elasticsearch.version>
-        <ali.core.version>4.5.3</ali.core.version>
+        <!-- ES Java 客户端与 88 服务器 ES 9.5.7 对齐 -->
+        <elasticsearch.version>9.5.7</elasticsearch.version>
+        <ali.core.version>4.7.10</ali.core.version>
         <ali.green.version>3.4.1</ali.green.version>
         <reflections.version>0.9.11</reflections.version>
         <swagger.version>2.9.2</swagger.version>
@@ -132,11 +132,6 @@
                 <groupId>commons-io</groupId>
                 <artifactId>commons-io</artifactId>
                 <version>${commons.io.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.commons</groupId>
-                <artifactId>commons-lang3</artifactId>
-                <version>${lang3.version}</version>
             </dependency>
             <!--加密处理包-->
             <dependency>
@@ -264,32 +259,16 @@
                 <artifactId>junit</artifactId>
                 <version>${junit.version}</version>
             </dependency>
-            <!-- ElasticSearch连接-->
+            <!-- ES Java 客户端 9.x（替代已废弃的 rest-high-level-client，与服务器 9.5.7 对齐） -->
             <dependency>
-                <groupId>io.searchbox</groupId>
-                <artifactId>jest</artifactId>
-                <version>${searchbox.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.elasticsearch</groupId>
-                <artifactId>elasticsearch</artifactId>
+                <groupId>co.elastic.clients</groupId>
+                <artifactId>elasticsearch-java</artifactId>
                 <version>${elasticsearch.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.github.xiaoymin</groupId>
                 <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
                 <version>${knife4j.version}</version>
-            </dependency>
-            <!-- springfox 2.9.2：common/model/shop 仍在引用（代码未用 springfox，仅 pom 依赖），保留管理条目 -->
-            <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger2</artifactId>
-                <version>${swagger.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger-ui</artifactId>
-                <version>${swagger.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.baomidou</groupId>

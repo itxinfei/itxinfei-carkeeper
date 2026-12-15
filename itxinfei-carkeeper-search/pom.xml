@@ -19,31 +19,16 @@
             <version>1.0-SNAPSHOT</version>
         </dependency>
 
-        <!--elasticsearch-->
+        <!--elasticsearch（Boot 4 / ES 9.5.7：新 Java 客户端，版本由父 POM 管理） -->
         <dependency>
-            <groupId>org.elasticsearch.client</groupId>
-            <artifactId>elasticsearch-rest-high-level-client</artifactId>
-            <version>7.4.2</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.elasticsearch</groupId>
-                    <artifactId>elasticsearch</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.elasticsearch.client</groupId>
-                    <artifactId>elasticsearch-rest-client</artifactId>
-                </exclusion>
-            </exclusions>
+            <groupId>co.elastic.clients</groupId>
+            <artifactId>elasticsearch-java</artifactId>
         </dependency>
+        <!-- rest-client：elasticsearch-java 的传输层依赖（版本与服务器 ES 9.5.7 对齐） -->
         <dependency>
             <groupId>org.elasticsearch.client</groupId>
             <artifactId>elasticsearch-rest-client</artifactId>
-            <version>7.4.2</version>
-        </dependency>
-        <dependency>
-            <groupId>org.elasticsearch</groupId>
-            <artifactId>elasticsearch</artifactId>
-            <version>7.4.2</version>
+            <version>9.5.7</version>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
