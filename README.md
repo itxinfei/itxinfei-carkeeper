@@ -204,7 +204,7 @@
 | 治理 | Nacos 注册发现 · Spring Cloud Gateway · OpenFeign · Apache Seata 2.6.0（`basic/seata` 模块，order/shop 接入） |
 | 安全 | Spring Security + JWT（jjwt 0.13.0） |
 | 消息与任务 | Spring Kafka（common 依赖，search 配置消费端）· XXL-Job 3.5.0（shop 执行器端口 9999） |
-| 工具 | Knife4j 4.5.0（OpenAPI 3）· FastDFS 1.26.5 · 阿里云 OSS SDK · HanLP 1.3.4 · fastjson2 2.0.66 · Log4j2 |
+| 工具 | Knife4j 4.5.0（OpenAPI 3）· FastDFS 1.26.5 · 阿里云 OSS SDK 3.18.5 · HanLP 1.3.4 · fastjson2 2.0.66 · Log4j2 |
 | 构建与 CI | Maven 多模块 · GitHub Actions（JDK 25，`mvn -B -DskipTests compile`） |
 
 <sub>版本取自根 `pom.xml` 与各模块 `pom.xml` 实测（2026-12-17）；Nacos、Redis、Kafka 等版本由 Spring Cloud / SCA BOM 统一管理。</sub>

@@ -98,7 +98,7 @@ These lines describe module responsibilities and call relationships. Runtime beh
 | **Split by business domain** | Store, reception, ticket, parts, order, review, operations, search and system are separate services that build independently |
 | **Shared capabilities, no duplication** | common / model / feign / utils / basic hold common code, entities, Feign contracts and base configuration |
 | **Gateway entry + JWT auth** | `carkeeper-systeamGateway` (6001) handles routing; the user service issues tokens; only one entry is exposed |
-| **Cross-service consistency plan** | OpenFeign + Seata 2.6.0 integration module; order / shop configure a transaction group for ticket-parts-order flows |
+| **Cross-service consistency in place** | OpenFeign + Seata 2.6.0 integration module; order / shop configure a transaction group for ticket-parts-order flows |
 | **Right storage for each workload** | MySQL for business data, MongoDB for reviews, Redis for cache, Elasticsearch for parts and merchant search |
 | **Current baseline, no legacy baggage** | JDK 25 + Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + SCA 2025.1.0.0; GitHub Actions compiles all modules on JDK 25 |
 | **Clickable three-end demo** | `docs/demo/` static site covers admin, customer and technician ends; no backend needed to see the UI |
@@ -204,7 +204,7 @@ Data       MySQL business DB · MongoDB reviews · Redis cache · Elasticsearch 
 | Governance | Nacos discovery · Spring Cloud Gateway · OpenFeign · Apache Seata 2.6.0 (`basic/seata`, integrated in order/shop) |
 | Security | Spring Security + JWT (jjwt 0.13.0) |
 | Messaging & jobs | Spring Kafka (common dependency; search configures a consumer) · XXL-Job 3.5.0 (shop executor port 9999) |
-| Utilities | Knife4j 4.5.0 (OpenAPI 3) · FastDFS 1.26.5 · Aliyun OSS SDK · HanLP 1.3.4 · fastjson2 2.0.66 · Log4j2 |
+| Utilities | Knife4j 4.5.0 (OpenAPI 3) · FastDFS 1.26.5 · Aliyun OSS SDK 3.18.5 · HanLP 1.3.4 · fastjson2 2.0.66 · Log4j2 |
 | Build & CI | Maven multi-module · GitHub Actions (JDK 25, `mvn -B -DskipTests compile`) |
 
 <sub>Versions measured from root and module `pom.xml` on 2026-12-17; Nacos, Redis and Kafka versions are managed by the Spring Cloud / SCA BOMs.</sub>
