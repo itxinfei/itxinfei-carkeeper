@@ -12,9 +12,12 @@ import org.springframework.context.annotation.Bean;
 @MapperScan("com.itxinfei.shop.mapper")
 @EnableDiscoveryClient
 public class ShopApplication {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ShopApplication.class);
+
     public static void main(String[] args) {
         SpringApplication.run(ShopApplication.class, args);
-        System.out.println("=====主体服务启动=====9003");
+        log.info("=====主体服务启动=====9003");
     }
 
     /**

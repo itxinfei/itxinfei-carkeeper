@@ -9,6 +9,8 @@ import java.io.IOException;
 
 public class ConfusionSerializer extends JsonSerializer<Object> {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfusionSerializer.class);
+
     @Override
     public  void serialize(Object value, JsonGenerator jsonGenerator, SerializerProvider serializers) throws IOException {
         try {
@@ -17,7 +19,7 @@ public class ConfusionSerializer extends JsonSerializer<Object> {
                 return;
             }
         }catch (Exception e){
-            e.printStackTrace();
+            log.error("混淆序列化失败", e);
         }
         serializers.defaultSerializeValue(value, jsonGenerator);
     }

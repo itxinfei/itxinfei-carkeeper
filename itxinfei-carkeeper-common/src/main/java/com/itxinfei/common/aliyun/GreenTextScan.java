@@ -33,6 +33,8 @@ import java.util.UUID;
 @ConfigurationProperties(prefix = "aliyun")
 public class GreenTextScan {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GreenTextScan.class);
+
     private String accessKeyId;
     private String secret;
 
@@ -63,7 +65,7 @@ public class GreenTextScan {
          **/
         data.put("scenes", Arrays.asList("antispam"));
         data.put("tasks", tasks);
-        System.out.println(JSON.toJSONString(data, true));
+        log.info(JSON.toJSONString(data, true));
         textScanRequest.setHttpContent(data.toJSONString().getBytes("UTF-8"), "UTF-8", FormatType.JSON);
         // 请务必设置超时时间
         textScanRequest.setConnectTimeout(3000);
@@ -74,7 +76,7 @@ public class GreenTextScan {
             HttpResponse httpResponse = client.doAction(textScanRequest);
             if (httpResponse.isSuccess()) {
                 JSONObject scrResponse = JSON.parseObject(new String(httpResponse.getHttpContent(), "UTF-8"));
-                System.out.println(JSON.toJSONString(scrResponse, true));
+                log.info(JSON.toJSONString(scrResponse, true));
                 if (200 == scrResponse.getInteger("code")) {
                     JSONArray taskResults = scrResponse.getJSONArray("data");
                     for (Object taskResult : taskResults) {
@@ -84,7 +86,7 @@ public class GreenTextScan {
                                 String scene = ((JSONObject) sceneResult).getString("scene");
                                 String label = ((JSONObject) sceneResult).getString("label");
                                 String suggestion = ((JSONObject) sceneResult).getString("suggestion");
-                                System.out.println("suggestion = [" + label + "]");
+                                log.info("suggestion = [{}]", label);
                                 if (!suggestion.equals("pass")) {
                                     resultMap.put("suggestion", suggestion);
                                     resultMap.put("label", label);
@@ -105,11 +107,11 @@ public class GreenTextScan {
                 return null;
             }
         } catch (ServerException e) {
-            e.printStackTrace();
+            log.error("阿里云文本检测服务端异常", e);
         } catch (ClientException e) {
-            e.printStackTrace();
+            log.error("阿里云文本检测客户端异常", e);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("阿里云文本检测异常", e);
         }
         return null;
     }

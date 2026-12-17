@@ -18,6 +18,9 @@ import java.util.Map;
 
 @Service
 public class LoginServiceImplement extends ServiceImpl<LoginMapper, LoginPojo> implements LoginService {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LoginServiceImplement.class);
+
     @Override
     public ResponseResult login(LoginDto login) {
         if (login==null || StringUtils.isBlank (login.getPassword())) {
@@ -30,7 +33,7 @@ public class LoginServiceImplement extends ServiceImpl<LoginMapper, LoginPojo> i
         }
 
         String pswd = DigestUtils.md5DigestAsHex((login.getPassword() + loginPojo.getSalt()).getBytes());
-        System.out.println (pswd);
+        log.info(pswd);
         if (loginPojo.getPassword().equals(pswd)) {
             Map<String, Object> map = Maps.newHashMap();
             loginPojo.setPassword("");

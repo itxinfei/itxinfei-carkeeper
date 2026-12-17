@@ -20,6 +20,8 @@ import java.util.UUID;
  */
 public class AppJwtUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AppJwtUtil.class);
+
     // TOKEN的有效期一天（S）
     private static final int TOKEN_TIME_OUT = 3_600;
     // 加密KEY
@@ -118,7 +120,7 @@ public class AppJwtUtil {
     }
 
     public static void main(String[] args) {
-        System.out.println(AppJwtUtil.getToken(1102L));
+        log.info(AppJwtUtil.getToken(1102L));
     }
 
 }

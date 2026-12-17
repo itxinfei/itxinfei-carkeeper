@@ -3,6 +3,8 @@ package com.itxinfei.common.sms;
 import java.util.Random;
 
 public class ValidateCodeUtils {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ValidateCodeUtils.class);
     /**
      * 随机生成数字验证码
      * @param length 长度为4位或者6位
@@ -28,7 +30,7 @@ public class ValidateCodeUtils {
 
     public static void main(String[] args) {
         String s = generateValidateCode(4);
-        System.out.println(s);
+        log.info(s);
     }
 
 

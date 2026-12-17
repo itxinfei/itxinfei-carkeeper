@@ -12,6 +12,8 @@ import java.util.*;
  */
 public class CustomLibUploader {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CustomLibUploader.class);
+
 
     public String uploadFile(String host, String uploadFolder, String ossAccessKeyId,
                              String policy, String signature,
@@ -33,8 +35,8 @@ public class CustomLibUploader {
         fileMap.put("file", filepath);
 
         String ret = formUpload(host, textMap, fileMap);
-        System.out.println("[" + host + "] post_object:" + objectName);
-        System.out.println("post reponse:" + ret);
+        log.info("[{}] post_object: {}", host, objectName);
+        log.info("post reponse: {}", ret);
         return objectName;
     }
 
@@ -144,7 +146,7 @@ public class CustomLibUploader {
             reader.close();
             reader = null;
         } catch (Exception e) {
-            System.err.println("发送POST请求出错: " + urlStr);
+            log.error("发送POST请求出错: {}", urlStr, e);
             throw e;
         } finally {
             if (conn != null) {

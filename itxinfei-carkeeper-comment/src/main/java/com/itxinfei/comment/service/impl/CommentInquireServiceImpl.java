@@ -93,8 +93,8 @@ public class CommentInquireServiceImpl implements CommentInquireService {
             SimpleDateFormat sdf = new SimpleDateFormat(par);
             Date parselittle = sdf.parse(little);
             Date parsebig = sdf.parse(big);
-            System.out.println("parselittle: "+parselittle);
-            System.out.println("parsebig "+parsebig);
+            log.info("parselittle: "+parselittle);
+            log.info("parsebig "+parsebig);
             orderTime = Criteria.where("orderTime").lte(parsebig).gte(parselittle);
 //            orderTime = Criteria.where("orderTime").lte(dto.getEndPubDate()).gte(dto.getBeginPubDate());
         }
@@ -103,7 +103,7 @@ public class CommentInquireServiceImpl implements CommentInquireService {
         Query query = new Query().addCriteria(new Criteria().andOperator(type,authorName,synthesize,shop,orderTime,orderNumber,classify));
         List<TbServeComment> tbComments = mongoTemplate.find(query, TbServeComment.class);
         for (TbServeComment tbComment : tbComments) {
-            System.out.println("在那边："+tbComment);
+            log.info("在那边："+tbComment);
         }
         Integer size = tbComments.size();
         Integer number = (dto.getPage() - 1) * dto.getSize();
@@ -172,8 +172,8 @@ public class CommentInquireServiceImpl implements CommentInquireService {
             SimpleDateFormat sdf = new SimpleDateFormat(par);
             Date parselittle = sdf.parse(little);
             Date parsebig = sdf.parse(big);
-            System.out.println("parselittle: "+parselittle);
-            System.out.println("parsebig "+parsebig);
+            log.info("parselittle: "+parselittle);
+            log.info("parsebig "+parsebig);
             orderTime = Criteria.where("orderTime").lte(parsebig).gte(parselittle);
         }
         //查询

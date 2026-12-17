@@ -17,6 +17,9 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class DeparmentServiceIml extends ServiceImpl<DeparmentMapper, SyDeparment> implements DeparmentService {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DeparmentServiceIml.class);
+
     @Override
     public PageResponseResult find(SyDeparmentDto syDeparmentDto) {
         //1.参数检测
@@ -57,7 +60,7 @@ public class DeparmentServiceIml extends ServiceImpl<DeparmentMapper, SyDeparmen
         }
 
         //2.修改
-        System.out.println (syDeparment);
+        log.info(syDeparment.toString());
         updateById (syDeparment);
         return ResponseResult.okResult(AppHttpCodeEnum.SUCCESS);
     }

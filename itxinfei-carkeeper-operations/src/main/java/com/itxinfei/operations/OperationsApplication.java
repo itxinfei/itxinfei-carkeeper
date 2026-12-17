@@ -10,9 +10,12 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 @MapperScan("com.itxinfei.operations.mapper")
 public class OperationsApplication {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OperationsApplication.class);
+
     public static void main(String[] args) {
         SpringApplication.run(OperationsApplication.class, args);
-        System.out.println("operations启动了...");
+        log.info("operations启动了...");
     }
 
     /**

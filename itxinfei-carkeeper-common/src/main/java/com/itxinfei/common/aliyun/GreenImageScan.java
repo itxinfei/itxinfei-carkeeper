@@ -34,6 +34,8 @@ import java.util.UUID;
 @ConfigurationProperties(prefix = "aliyun")
 public class GreenImageScan {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GreenImageScan.class);
+
     private String accessKeyId;
     private String secret;
     private String scenes;
@@ -103,7 +105,7 @@ public class GreenImageScan {
         try {
             httpResponse = client.doAction(imageSyncScanRequest);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("阿里云图片检测请求异常", e);
         }
 
         Map<String, String> resultMap = new HashMap<>();
@@ -111,7 +113,7 @@ public class GreenImageScan {
         //服务端接收到请求，并完成处理返回的结果
         if (httpResponse != null && httpResponse.isSuccess()) {
             JSONObject scrResponse = JSON.parseObject(org.apache.commons.codec.binary.StringUtils.newStringUtf8(httpResponse.getHttpContent()));
-            System.out.println(JSON.toJSONString(scrResponse, true));
+            log.info(JSON.toJSONString(scrResponse, true));
             int requestCode = scrResponse.getIntValue("code");
             //每一张图片的检测结果
             JSONArray taskResults = scrResponse.getJSONArray("data");
@@ -128,9 +130,9 @@ public class GreenImageScan {
                             String suggestion = ((JSONObject) sceneResult).getString("suggestion");
                             //根据scene和suggetion做相关处理
                             //do something
-                            System.out.println("scene = [" + scene + "]");
-                            System.out.println("suggestion = [" + suggestion + "]");
-                            System.out.println("suggestion = [" + label + "]");
+                            log.info("scene = [{}]", scene);
+                            log.info("suggestion = [{}]", suggestion);
+                            log.info("suggestion = [{}]", label);
                             if (!suggestion.equals("pass")) {
                                 resultMap.put("suggestion", suggestion);
                                 resultMap.put("label", label);
@@ -140,7 +142,7 @@ public class GreenImageScan {
 
                     } else {
                         //单张图片处理失败, 原因视具体的情况详细分析
-                        System.out.println("task process fail. task response:" + JSON.toJSONString(taskResult));
+                        log.info("task process fail. task response:{}", JSON.toJSONString(taskResult));
                         return null;
                     }
                 }
@@ -150,7 +152,7 @@ public class GreenImageScan {
                 /**
                  * 表明请求整体处理失败，原因视具体的情况详细分析
                  */
-                System.out.println("the whole image scan request failed. response:" + JSON.toJSONString(scrResponse));
+                log.info("the whole image scan request failed. response:{}", JSON.toJSONString(scrResponse));
                 return null;
             }
         }
@@ -222,7 +224,7 @@ public class GreenImageScan {
         try {
             httpResponse = client.doAction(imageSyncScanRequest);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("阿里云图片检测请求异常", e);
         }
 
         Map<String, String> resultMap = new HashMap<>();
@@ -230,7 +232,7 @@ public class GreenImageScan {
         //服务端接收到请求，并完成处理返回的结果
         if (httpResponse != null && httpResponse.isSuccess()) {
             JSONObject scrResponse = JSON.parseObject(org.apache.commons.codec.binary.StringUtils.newStringUtf8(httpResponse.getHttpContent()));
-            System.out.println(JSON.toJSONString(scrResponse, true));
+            log.info(JSON.toJSONString(scrResponse, true));
             int requestCode = scrResponse.getIntValue("code");
             //每一张图片的检测结果
             JSONArray taskResults = scrResponse.getJSONArray("data");
@@ -247,9 +249,9 @@ public class GreenImageScan {
                             String suggestion = ((JSONObject) sceneResult).getString("suggestion");
                             //根据scene和suggetion做相关处理
                             //do something
-                            System.out.println("scene = [" + scene + "]");
-                            System.out.println("suggestion = [" + suggestion + "]");
-                            System.out.println("suggestion = [" + label + "]");
+                            log.info("scene = [{}]", scene);
+                            log.info("suggestion = [{}]", suggestion);
+                            log.info("suggestion = [{}]", label);
                             if (!suggestion.equals("pass")) {
                                 resultMap.put("suggestion", suggestion);
                                 resultMap.put("label", label);
@@ -259,7 +261,7 @@ public class GreenImageScan {
 
                     } else {
                         //单张图片处理失败, 原因视具体的情况详细分析
-                        System.out.println("task process fail. task response:" + JSON.toJSONString(taskResult));
+                        log.info("task process fail. task response:{}", JSON.toJSONString(taskResult));
                         return null;
                     }
                 }
@@ -269,7 +271,7 @@ public class GreenImageScan {
                 /**
                  * 表明请求整体处理失败，原因视具体的情况详细分析
                  */
-                System.out.println("the whole image scan request failed. response:" + JSON.toJSONString(scrResponse));
+                log.info("the whole image scan request failed. response:{}", JSON.toJSONString(scrResponse));
                 return null;
             }
         }

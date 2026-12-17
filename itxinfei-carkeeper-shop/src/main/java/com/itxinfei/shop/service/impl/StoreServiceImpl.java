@@ -336,7 +336,6 @@ public class StoreServiceImpl extends ServiceImpl<StoreMapper, Store> implements
             result.setHost(webSite);
             return result;
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("file upload oss error:{}", e);
             return ResponseResult.errorResult(AppHttpCodeEnum.FILE_UPLOAD_ERROR);
         }

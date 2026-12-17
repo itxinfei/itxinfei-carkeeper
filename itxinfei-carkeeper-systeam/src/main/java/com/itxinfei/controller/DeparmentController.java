@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/deparment")
 public class DeparmentController implements DeparmentControllerApi {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DeparmentController.class);
+
     @Autowired
     DeparmentService deparmentService;
    @PostMapping("/find")
@@ -28,7 +31,7 @@ public class DeparmentController implements DeparmentControllerApi {
     @PostMapping("/update")
     @Override
     public ResponseResult update(@RequestBody SyDeparment syDeparment) {
-        System.out.println (syDeparment);
+        log.info(syDeparment.toString());
         return deparmentService.updated(syDeparment);
     }
     @GetMapping("/del/{id}")

@@ -5,6 +5,8 @@ import java.util.*;
 
 public class SensitiveWordUtil {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SensitiveWordUtil.class);
+
     public static Map<String, Object> dictionaryMap = new HashMap<>();
 
 
@@ -15,7 +17,7 @@ public class SensitiveWordUtil {
      */
     public static void initMap(Collection<String> words) {
         if (words == null) {
-            System.out.println("敏感词列表不能为空");
+            log.info("敏感词列表不能为空");
             return ;
         }
 
@@ -118,6 +120,6 @@ public class SensitiveWordUtil {
         initMap(list);
         String content="我是一个好人，并不会卖冰毒，也不操练法轮功,我真的不卖冰毒";
         Map<String, Integer> map = matchWords(content);
-        System.out.println(map);
+        log.info(String.valueOf(map));
     }
 }

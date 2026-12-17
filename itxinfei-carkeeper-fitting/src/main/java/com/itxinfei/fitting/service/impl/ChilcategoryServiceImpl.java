@@ -165,9 +165,9 @@ public class ChilcategoryServiceImpl extends ServiceImpl<ChilcategoryMapper, Chi
         try {
             fileUrl = fileStorageService.store("chilCategory/images", newFileName, file.getInputStream());
 
-            System.out.println(fileUrl);
+            log.info(fileUrl);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("二级分类图片上传失败", e);
         }
 
         return ResponseResult.okResult(webSite+fileUrl);

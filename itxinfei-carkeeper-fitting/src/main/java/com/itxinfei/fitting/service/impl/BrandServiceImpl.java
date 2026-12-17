@@ -29,6 +29,8 @@ import java.util.UUID;
 @Service
 public class BrandServiceImpl extends ServiceImpl<BrandMapper, Brand> implements BrandService {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(BrandServiceImpl.class);
+
     @Autowired
     FileStorageService fileStorageService;
 
@@ -135,9 +137,9 @@ public class BrandServiceImpl extends ServiceImpl<BrandMapper, Brand> implements
         try {
             fileUrl = fileStorageService.store("brand/images", newFileName, file.getInputStream());
 
-            System.out.println(fileUrl);
+            log.info(fileUrl);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("品牌图片上传失败", e);
         }
 
         return ResponseResult.okResult(webSite+fileUrl);

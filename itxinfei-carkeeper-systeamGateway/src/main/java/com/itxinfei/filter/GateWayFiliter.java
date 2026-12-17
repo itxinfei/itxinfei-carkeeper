@@ -52,7 +52,7 @@ public class GateWayFiliter implements GlobalFilter {
                 httpHeaders.add ("userId", String.valueOf (id));
             }).build ();
         }catch (Exception exception){
-            exception.printStackTrace ();
+            log.error ("网关 token 解析失败", exception);
             response.setStatusCode (HttpStatus.UNAUTHORIZED);
             return response.setComplete ();
         }

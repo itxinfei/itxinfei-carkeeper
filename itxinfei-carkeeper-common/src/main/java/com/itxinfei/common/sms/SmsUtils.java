@@ -11,6 +11,9 @@ import com.aliyuncs.profile.DefaultProfile;
 
 
 public class SmsUtils {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SmsUtils.class);
+
     public static final String VALIDATE_CODE = "SMS_206880236";//发送短信验证码
     public static final String ORDER_NOTICE = "SMS_206880498";//体检预约成功通知
 
@@ -36,9 +39,9 @@ public class SmsUtils {
             request.putQueryParameter("TemplateParam", "{\"code\":\""+param+"\"}");
 
             CommonResponse response = client.getCommonResponse(request);
-            System.out.println(response.getData());
+            log.info(response.getData());
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("发送验证码失败", e);
             throw new RuntimeException("发送验证码失败");
         }
     }
@@ -60,9 +63,9 @@ public class SmsUtils {
         request.putQueryParameter("TemplateParam", "{\"code\":\""+param+"\"}");
         try {
             CommonResponse response = client.getCommonResponse(request);
-            System.out.println(response.getData());
+            log.info(response.getData());
         } catch (ClientException e) {
-            e.printStackTrace();
+            log.error("发送预约成功短信失败", e);
         }
     }
 

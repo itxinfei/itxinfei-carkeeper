@@ -57,7 +57,6 @@ public class ImageServiceImpl implements ImageService {
             String url = webSite + fileId;
             return ResponseResult.okResult(url);
         } catch (IOException e) {
-            e.printStackTrace();
             log.error("file upload oss error:{}", e);
         }
 

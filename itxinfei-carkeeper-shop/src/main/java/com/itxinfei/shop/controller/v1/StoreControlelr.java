@@ -21,6 +21,8 @@ import java.io.IOException;
 @RequestMapping("/api/v1/shop")
 public class StoreControlelr implements StoreControllerApi {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(StoreControlelr.class);
+
     @Autowired
     StoreService storeService;
 
@@ -191,7 +193,7 @@ public class StoreControlelr implements StoreControllerApi {
         try {
             return storeService.loadExcel(response);
         } catch (IOException e) {
-            e.printStackTrace();
+            log.error("导出 Excel 失败", e);
         }
         return ResponseResult.errorResult(AppHttpCodeEnum.DATA_NOT_EXIST);
     }

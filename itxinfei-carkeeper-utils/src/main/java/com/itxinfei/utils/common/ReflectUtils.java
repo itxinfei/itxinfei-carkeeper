@@ -19,6 +19,8 @@ import java.util.stream.Collectors;
 
 public class ReflectUtils {
 
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ReflectUtils.class);
+
 
     /**
      * 转换为Map
@@ -185,7 +187,7 @@ public class ReflectUtils {
      * @param value
      */
     public static Object invok(Method method, Object bean, Class<?> targetType, Object value) {
-        //  System.out.println("method:" + method.getName() + "   bean:" + bean.getClass().getName() + "     " + value);
+        //  log.info("method:" + method.getName() + "   bean:" + bean.getClass().getName() + "     " + value);
         Object resultValue = null;
         if (null != method && null != bean) {
             try {
@@ -200,9 +202,9 @@ public class ReflectUtils {
                 }
 
             } catch (IllegalAccessException e) {
-                e.printStackTrace();
+                log.error("反射调用失败", e);
             } catch (InvocationTargetException e) {
-                e.printStackTrace();
+                log.error("反射调用目标方法执行失败", e);
             }
         }
         return resultValue;
@@ -220,7 +222,7 @@ public class ReflectUtils {
         try {
             beanInfo = Introspector.getBeanInfo(bean.getClass());
         } catch (IntrospectionException e) {
-            e.printStackTrace();
+            log.error("内省获取 BeanInfo 失败", e);
         }
         if (null != beanInfo) {
             propertyDescriptors = beanInfo.getPropertyDescriptors();
@@ -241,7 +243,7 @@ public class ReflectUtils {
             try {
                 method = clazz.getDeclaredMethod(methodName);
             } catch (NoSuchMethodException e) {
-                e.printStackTrace();
+                log.error("获取方法失败", e);
             }
         }
         return method;
@@ -253,9 +255,9 @@ public class ReflectUtils {
             try {
                 bean = clazz.newInstance();
             } catch (InstantiationException e) {
-                e.printStackTrace();
+                log.error("实例化失败", e);
             } catch (IllegalAccessException e) {
-                e.printStackTrace();
+                log.error("实例化访问失败", e);
             }
         }
         return bean;
@@ -292,7 +294,7 @@ public class ReflectUtils {
             try {
                 clazz = Class.forName(className);
             } catch (ClassNotFoundException e) {
-                e.printStackTrace();
+                log.error("类加载失败", e);
             }
         }
         return clazz;
@@ -312,9 +314,9 @@ public class ReflectUtils {
             try {
                 bean = clazz.newInstance();
             } catch (InstantiationException e) {
-                e.printStackTrace();
+                log.error("类实例化失败", e);
             } catch (IllegalAccessException e) {
-                e.printStackTrace();
+                log.error("类访问失败", e);
             }
         }
         return bean;

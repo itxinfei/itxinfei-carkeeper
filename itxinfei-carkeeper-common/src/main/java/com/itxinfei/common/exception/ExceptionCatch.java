@@ -15,9 +15,8 @@ public class ExceptionCatch {
     //捕获Exception此类异常
     @ExceptionHandler(Exception.class)
     public ResponseResult exception(Exception ex) {
-        ex.printStackTrace();
         //记录日志
-        log.error("catch exception:{}",ex.getMessage());
+        log.error("catch exception", ex);
         //返回通用异常
         return ResponseResult.errorResult(AppHttpCodeEnum.SERVER_ERROR);
     }
@@ -25,7 +24,6 @@ public class ExceptionCatch {
     //可预知异常
    @ExceptionHandler(CustomException.class)
     public ResponseResult exception(CustomException ex){
-        ex.printStackTrace();
         log.error("CustomException ex:{}",ex);
         return ResponseResult.errorResult(ex.getAppHttpCodeEnum());
    }
