@@ -1,14 +1,10 @@
-<p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-carkeeper">
-    <img src="docs/brand/banner.png" alt="心飞养车 · ITXINFEI CAR KEEPER" width="100%" />
-  </a>
-</p>
+<p align="center"><img src="docs/brand/banner.png" alt="心飞养车 · ITXINFEI CAR KEEPER" width="100%"/></p>
 
 <h1 align="center">心飞养车</h1>
 
 <p align="center">
   <b>从车主进店到完单结算，一套按业务域拆分的汽车后市场 O2O 微服务后端</b><br/>
-  9 个可启动服务 + 5 个共享模块，覆盖门店、接车、维修工单、配件、订单、评价与运营
+  9 个可启动服务 + 5 个共享模块 + 1 个 API 契约聚合，覆盖门店、接车、维修工单、配件、订单、评价与运营
 </p>
 
 <p align="center">
@@ -38,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-25-2563eb?style=flat-square" alt="Java 25"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-2563eb?style=flat-square" alt="Spring Boot 4.0.10"/>
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-2563eb?style=flat-square" alt="Spring Cloud 2025.1.5"/>
-  <img src="https://img.shields.io/badge/SCA-2025.1.0.0-2563eb?style=flat-square" alt="Spring Cloud Alibaba 2025.1.0.0"/>
-  <img src="https://img.shields.io/badge/License-Apache--2.0-2563eb?style=flat-square" alt="License Apache-2.0"/>
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
 </p>
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
@@ -85,14 +81,11 @@
 | 指标 | 结果 | 口径 |
 | --- | --- | --- |
 | 可启动微服务 | **9 个** | 各服务 `@SpringBootApplication` 实测（2026-12-17） |
-| 业务模块 | **10 个** | 9 个服务 + `carkeeper-apis` 契约聚合（不独立启动） |
-| 共享模块 | **5 个** | common / model / feign / utils / basic（basic 下含 seata、stater 2 个嵌套子模块） |
-| 根 POM 聚合模块 | **15 个一级** | 根 `pom.xml` `<modules>` 实测；Maven 反应堆含 basic 下 2 个嵌套子模块共 17 个子模块 |
 | Java 源文件 | **290 个** | 不含 `target/`，2026-12-17 实测 |
 | 服务端 Controller | **25 个** | `*Controller.java`；apis 模块另有 24 个 `*ControllerApi` 契约接口 |
-| Mapper 接口 | **32 个** | 其中 Mapper XML 4 个，其余走 MyBatis-Plus / 注解 |
 | 在线演示端 | **3 个** | 运营后台 / 车主端 / 技师端，均为静态 mock |
 | 技术基线 | **Boot 4.0.10 / JDK 25** | Spring Cloud 2025.1.5 · SCA 2025.1.0.0，根 `pom.xml` 实测 |
+| 模块结构 | **15 个一级 Maven 模块** | 9 个可启动服务 + 5 个共享模块 + 1 个 `carkeeper-apis` 契约聚合；反应堆含 basic 下 seata、stater 2 个嵌套子模块共 17 个子模块；Mapper 接口 32 个（XML 4 个） |
 
 <sub>数字来自仓库源码结构与配置文件统计，不是性能压测数据；演示站只证明界面，不证明后端。</sub>
 
@@ -144,6 +137,8 @@
 
 ## 界面
 
+> ⚠️ 以下为仓库自带静态演示站 `docs/demo/` 的 **mock 截图**（2026-12-15 用 Chrome 实拍），数据全为前端假数据，**不对接真实后端、非 192.168.20.88 运行环境**；真实运行截图待服务部署后替换。车主端与技师端暂无截图。
+
 <table>
 <tr>
 <td align="center" width="50%">
@@ -157,17 +152,23 @@
 </tr>
 <tr>
 <td align="center" width="50%">
-  <img src="docs/screenshots/demo-admin-narrow-01.png" alt="运营后台窄屏适配" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
-  <br/><sub><b>运营后台 · 1024 窄屏</b> · 指标卡片两列重排</sub>
-</td>
-<td align="center" width="50%">
   <img src="docs/screenshots/demo-login.png" alt="运营后台登录页" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
   <br/><sub><b>运营后台 · 登录页</b> · 演示账号预填，仅静态校验</sub>
+</td>
+<td align="center" width="50%">
+  <p align="center" style="margin:0;padding:28px 12px;color:#6b7280;font-size:13px;line-height:1.8;">
+    车主端 H5 / 技师端暂无截图<br/>可点上方「在线演示」直接体验三端交互原型
+  </p>
 </td>
 </tr>
 </table>
 
-> 截图取自仓库自带静态演示站 `docs/demo/`，2026-12-15 用 Chrome 实拍，全部为前端 mock 数据，不对接真实后端；车主端与技师端页面暂无截图。完整可点界面见[在线演示](https://itxinfei-carkeeper.pages.dev/demo/)。
+<p align="center">
+  <img src="docs/screenshots/demo-admin-narrow-01.png" alt="运营后台窄屏适配" width="62%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
+  <br/><sub><b>运营后台 · 1024 窄屏</b> · 指标卡片两列重排</sub>
+</p>
+
+完整可点界面见[在线演示](https://itxinfei-carkeeper.pages.dev/demo/)。
 
 ---
 
@@ -212,7 +213,7 @@
 
 ## 启动
 
-**前置中间件**：JDK 25、Maven 3.9+、MySQL、MongoDB、Redis、Nacos；`carkeeper-search` 另需 Elasticsearch 9.x 与 Kafka；order / shop 的 Seata 事务需 Seata Server。
+**前置中间件**：JDK 25、Maven 3.9+、MySQL、MongoDB、Redis、Nacos；`carkeeper-search` 另需 Elasticsearch 9.x 与 Kafka；order / shop 的 Seata 事务需 Seata Server。XXL-Job 调度中心（shop 执行器端口 9999）与 FastDFS Server（文件存储）为按需部署：未启用定时任务或文件上传时可先不部署，相关功能不可用，启动日志可能出现连接告警，以各服务日志为准。
 
 **第 1 步：建库。** 仓库**未附带 SQL 脚本**（2026-12-17 实测 0 个 `.sql` 文件），需自行按下列库名建库并准备表结构与种子数据：
 
@@ -236,7 +237,7 @@ cd itxinfei-carkeeper
 mvn -DskipTests clean install
 ```
 
-**第 3 步：按依赖顺序启动。** 先起 Nacos 与网关 `carkeeper-systeamGateway`（6001），再起 `carkeeper-user`（9005），最后按需启动其余业务服务；各服务端口、数据源与中间件地址见自身 `src/main/resources/application.yml`。
+**第 3 步：按依赖顺序启动。** 先起 Nacos 与基础中间件，再启动 `carkeeper-systeam`（9000，网关唯一路由 `/systeam/**` 的目标服务），随后启动网关 `carkeeper-systeamGateway`（6001）与 `carkeeper-user`（9005，签发 JWT），最后按需启动其余业务服务。网关进程可先于 systeam 启动（路由在请求时按服务发现解析），但要让网关路由真正可用，需 systeam 已注册到 Nacos；各服务端口、数据源与中间件地址见自身 `src/main/resources/application.yml`。
 
 **配置替换提醒：**
 

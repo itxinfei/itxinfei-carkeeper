@@ -1,14 +1,10 @@
-<p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-carkeeper">
-    <img src="docs/brand/banner.png" alt="ITXINFEI CarKeeper · car-aftermarket O2O microservice backend" width="100%" />
-  </a>
-</p>
+<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI CarKeeper · car-aftermarket O2O microservice backend" width="100%"/></p>
 
 <h1 align="center">ITXINFEI CarKeeper</h1>
 
 <p align="center">
   <b>A car-aftermarket O2O microservice backend split by business domain, from customer arrival to settlement</b><br/>
-  9 runnable services + 5 shared modules covering stores, reception, repair orders, parts, orders, reviews and operations
+  9 runnable services + 5 shared modules + 1 API contract aggregation covering stores, reception, repair orders, parts, orders, reviews and operations
 </p>
 
 <p align="center">
@@ -38,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-25-2563eb?style=flat-square" alt="Java 25"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-2563eb?style=flat-square" alt="Spring Boot 4.0.10"/>
-  <img src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-2563eb?style=flat-square" alt="Spring Cloud 2025.1.5"/>
-  <img src="https://img.shields.io/badge/SCA-2025.1.0.0-2563eb?style=flat-square" alt="Spring Cloud Alibaba 2025.1.0.0"/>
-  <img src="https://img.shields.io/badge/License-Apache--2.0-2563eb?style=flat-square" alt="License Apache-2.0"/>
+  <img src="docs/badges/jdk.svg" alt="Java 25"/>
+  <img src="docs/badges/spring-boot.svg" alt="Spring Boot 4.0.10"/>
+  <img src="docs/badges/spring-cloud.svg" alt="Spring Cloud 2025.1.5"/>
+  <img src="docs/badges/spring-cloud-alibaba.svg" alt="Spring Cloud Alibaba 2025.1.0.0"/>
+  <img src="docs/badges/license.svg" alt="License Apache-2.0"/>
 </p>
 
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
@@ -85,14 +81,11 @@ These lines describe module responsibilities and call relationships. Runtime beh
 | Metric | Value | Basis |
 | --- | --- | --- |
 | Runnable microservices | **9** | `@SpringBootApplication` classes measured on 2026-12-17 |
-| Business modules | **10** | 9 services + `carkeeper-apis` contract aggregation (not started) |
-| Shared modules | **5** | common / model / feign / utils / basic (basic contains seata and stater sub-modules) |
-| Root POM aggregated modules | **15 top-level** | Root `pom.xml` `<modules>`; the Maven reactor has 17 modules including basic's nested ones |
 | Java source files | **290** | Excluding `target/`, measured 2026-12-17 |
 | Server-side Controllers | **25** | `*Controller.java`; apis module also has 24 `*ControllerApi` contract interfaces |
-| Mapper interfaces | **32** | 4 Mapper XML files; the rest use MyBatis-Plus / annotations |
 | Demo ends | **3** | Admin console / Customer H5 / Technician H5, all static mock |
 | Tech baseline | **Boot 4.0.10 / JDK 25** | Spring Cloud 2025.1.5 · SCA 2025.1.0.0, from root `pom.xml` |
+| Module structure | **15 top-level Maven modules** | 9 runnable services + 5 shared modules + 1 `carkeeper-apis` contract aggregation; the reactor has 17 modules including basic's seata/stater nested ones; 32 Mapper interfaces (4 XML) |
 
 <sub>Numbers come from source structure and config files, not performance benchmarks. The demo site proves the UI only, not the backend.</sub>
 
@@ -144,6 +137,8 @@ These lines describe module responsibilities and call relationships. Runtime beh
 
 ## Screenshots
 
+> ⚠️ The images below are **mock screenshots** from the bundled static demo site `docs/demo/` (captured with Chrome on 2026-12-15). All data is frontend fake data; they do **not** connect to a real backend and are **not** from the 192.168.20.88 runtime. Real screenshots will replace them after deployment. The customer and technician ends have no screenshots yet.
+
 <table>
 <tr>
 <td align="center" width="50%">
@@ -157,17 +152,23 @@ These lines describe module responsibilities and call relationships. Runtime beh
 </tr>
 <tr>
 <td align="center" width="50%">
-  <img src="docs/screenshots/demo-admin-narrow-01.png" alt="Admin narrow screen" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
-  <br/><sub><b>Admin at 1024px</b> · metric cards reflow to two columns</sub>
-</td>
-<td align="center" width="50%">
   <img src="docs/screenshots/demo-login.png" alt="Admin login" width="100%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
   <br/><sub><b>Admin login</b> · prefilled demo account, static validation only</sub>
+</td>
+<td align="center" width="50%">
+  <p align="center" style="margin:0;padding:28px 12px;color:#6b7280;font-size:13px;line-height:1.8;">
+    Customer H5 / Technician H5 have no screenshots yet<br/>Use the online demo above to try the three-end prototype
+  </p>
 </td>
 </tr>
 </table>
 
-> Screenshots were taken with Chrome on 2026-12-15 from the bundled static demo site `docs/demo/`. All data is frontend mock and never touches a real backend. The customer and technician ends have no screenshots yet. For the clickable UI, see the [online demo](https://itxinfei-carkeeper.pages.dev/demo/).
+<p align="center">
+  <img src="docs/screenshots/demo-admin-narrow-01.png" alt="Admin narrow screen" width="62%" style="border:1px solid #e5e7eb;border-radius:6px;"/>
+  <br/><sub><b>Admin at 1024px</b> · metric cards reflow to two columns</sub>
+</p>
+
+For the clickable UI, see the [online demo](https://itxinfei-carkeeper.pages.dev/demo/).
 
 ---
 
@@ -212,7 +213,7 @@ Data       MySQL business DB · MongoDB reviews · Redis cache · Elasticsearch 
 
 ## Quick Start
 
-**Prerequisites**: JDK 25, Maven 3.9+, MySQL, MongoDB, Redis, Nacos; `carkeeper-search` additionally needs Elasticsearch 9.x and Kafka; Seata transactions in order/shop need a Seata Server.
+**Prerequisites**: JDK 25, Maven 3.9+, MySQL, MongoDB, Redis, Nacos; `carkeeper-search` additionally needs Elasticsearch 9.x and Kafka; Seata transactions in order/shop need a Seata Server. The XXL-Job scheduler (shop executor port 9999) and FastDFS Server (file storage) are optional: skip them if scheduled jobs or file upload are not used; the related features stay unavailable and startup logs may show connection warnings, so rely on each service's logs.
 
 **Step 1: create databases.** The repository ships **no SQL scripts** (0 `.sql` files measured on 2026-12-17). Create the databases below yourself and import schema and seed data:
 
@@ -236,7 +237,7 @@ cd itxinfei-carkeeper
 mvn -DskipTests clean install
 ```
 
-**Step 3: start in dependency order.** Start Nacos and the gateway `carkeeper-systeamGateway` (6001) first, then `carkeeper-user` (9005), then the other business services as needed. Ports, datasources and middleware addresses are in each service's `src/main/resources/application.yml`.
+**Step 3: start in dependency order.** Start Nacos and the base middleware first, then `carkeeper-systeam` (9000, the target of the gateway's only route `/systeam/**`), followed by the gateway `carkeeper-systeamGateway` (6001) and `carkeeper-user` (9005, which issues JWTs), then the other business services as needed. The gateway process may start before systeam (routes are resolved via service discovery at request time), but the route only works once systeam is registered with Nacos. Ports, datasources and middleware addresses are in each service's `src/main/resources/application.yml`.
 
 **Configuration notes:**
 
