@@ -43,7 +43,7 @@
 
 <p align="center"><a href="README.md">简体中文</a> · <b>English</b></p>
 
-<p align="center"><sub>The demo site uses static mock data and is not connected to the real backend. On Cloudflare, the access code is <code>itxinfei</code>; demo account <code>admin / 123456</code> is prefilled. GitHub Pages is a mirror.</sub></p>
+<p align="center"><sub>The demo site uses static mock data and is not connected to the real backend. The entry access code is <code>itxinfei</code> (the same on Cloudflare and GitHub Pages). On each end's login page the account and password are prefilled for display only — just click the login button; the static demo does not validate credentials. GitHub Pages is a mirror.</sub></p>
 
 ---
 
@@ -106,7 +106,7 @@ These lines describe module responsibilities and call relationships. Runtime beh
 <details>
 <summary>Expand: business modules and responsibilities</summary>
 
-### Business modules (10)
+### Business services and contract aggregation (9 runnable services + 1 API contract aggregation)
 
 | Module | Responsibility |
 | --- | --- |
@@ -245,7 +245,7 @@ mvn -DskipTests clean install
 - Sensitive Aliyun OSS settings use environment variables: `ALIYUN_OSS_BUCKET`, `ALIYUN_ACCESS_KEY_ID`, `ALIYUN_ACCESS_KEY_SECRET`, `ALIYUN_OSS_ENDPOINT`. Never commit real keys.
 - The development default database credentials in `application.yml` must not be used in production; change them before deployment.
 
-**Just want to see the UI without a backend?** Open the [online demo](https://itxinfei-carkeeper.pages.dev/demo/). On Cloudflare the access code is `itxinfei`; demo account `admin / 123456` is prefilled and all writes are simulated in the frontend.
+**Just want to see the UI without a backend?** Open the [online demo](https://itxinfei-carkeeper.pages.dev/demo/). The entry access code is `itxinfei` (the same on Cloudflare and GitHub Pages); the login page has prefilled account and password for display only — click the login button, as the static demo does not validate credentials. All writes are simulated in the frontend.
 
 > These steps are organized from `pom.xml` and `application.yml`. The repository ships no SQL or compose files and the full startup has not been verified in a clean environment; rely on each service's logs and configuration on first launch.
 
@@ -301,7 +301,7 @@ Licensed under the [Apache License 2.0](LICENSE). You may use, modify and distri
 Reviews are append-only and flexible in shape. The dedicated comment service uses MongoDB (database `Carkeeper_Serve_Comment`), keeping them out of the business MySQL database and decoupled from order/ticket reads and writes.
 
 **How do I enter the demo?**
-Cloudflare: `https://itxinfei-carkeeper.pages.dev/demo/`, access code `itxinfei`; demo account `admin / 123456` is prefilled. All data is mock and never touches a backend. GitHub Pages is a backup mirror.
+Entry: `https://itxinfei-carkeeper.pages.dev/demo/` (access code `itxinfei`, the same on Cloudflare and GitHub Pages); the login page's prefilled account and password are display-only — click the login button. All data is mock and never touches a backend. GitHub Pages is a backup mirror.
 
 **Where are distributed transactions used?**
 Completing a repair ticket involves parts deduction and order creation across services. order / shop integrate Seata 2.6.0 (transaction group `carkeeper_tx_group`); consistency requires a Seata Server and a full environment, and the repo provides no one-click deployment.

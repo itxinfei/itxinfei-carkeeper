@@ -43,7 +43,7 @@
 
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；Cloudflare 入口访问码 <code>itxinfei</code>，演示账号 <code>admin / 123456</code>（页面预填）。GitHub Pages 为备用镜像。</sub></p>
+<p align="center"><sub>演示站为静态 mock 数据，不对接真实后端；入口访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致）。各端登录页账号密码已预填，仅作界面示意，直接点「登录」即可，静态演示不校验密码。GitHub Pages 为备用镜像。</sub></p>
 
 ---
 
@@ -106,7 +106,7 @@
 <details>
 <summary>展开：业务模块与职责明细</summary>
 
-### 业务模块（10 个）
+### 业务服务与契约聚合（9 个可启动服务 + 1 个 API 契约聚合）
 
 | 模块 | 职责 |
 | --- | --- |
@@ -245,7 +245,7 @@ mvn -DskipTests clean install
 - 阿里云 OSS 等敏感配置走环境变量：`ALIYUN_OSS_BUCKET`、`ALIYUN_ACCESS_KEY_ID`、`ALIYUN_ACCESS_KEY_SECRET`、`ALIYUN_OSS_ENDPOINT`，不要把真实密钥提交进仓库。
 - `application.yml` 中的开发默认数据库口令不得用于生产，上线前必须更换。
 
-**只想看界面、不起后端：** 直接访问[在线演示](https://itxinfei-carkeeper.pages.dev/demo/)，Cloudflare 入口访问码 `itxinfei`，演示账号 `admin / 123456` 为静态预填，所有写操作只在前端模拟。
+**只想看界面、不起后端：** 直接访问[在线演示](https://itxinfei-carkeeper.pages.dev/demo/)，入口访问码 `itxinfei`（Cloudflare 与 GitHub Pages 一致）；登录页账号密码已预填、仅作示意，直接点「登录」即可（静态演示不校验密码），所有写操作只在前端模拟。
 
 > 以上启动步骤依据 `pom.xml` 与 `application.yml` 整理；仓库未附带 SQL 与 compose，未在干净环境完整跑通，首次启动请以各服务日志与配置为准。
 
@@ -301,7 +301,7 @@ mvn -DskipTests clean install
 评论是追加型、结构灵活的数据，comment 服务独立使用 MongoDB（库 `Carkeeper_Serve_Comment`），不占用业务 MySQL，与订单、工单的读写解耦。
 
 **演示环境怎么进？**
-Cloudflare 入口 `https://itxinfei-carkeeper.pages.dev/demo/`，访问码 `itxinfei`；演示账号 `admin / 123456` 为静态预填，全部数据是 mock，不连后端。GitHub Pages 为备用镜像。
+入口 `https://itxinfei-carkeeper.pages.dev/demo/`（Cloudflare 与 GitHub Pages 同一访问码 `itxinfei`）；登录页账号密码已预填、仅作示意，直接点「登录」即可，全部数据是 mock，不连后端。GitHub Pages 为备用镜像。
 
 **分布式事务用在哪？**
 工单完成涉及配件扣减与订单生成等跨服务操作，order / shop 接入 Seata 2.6.0（事务组 `carkeeper_tx_group`）；事务一致性需要 Seata Server 与完整环境验证，仓库未提供一键部署。
