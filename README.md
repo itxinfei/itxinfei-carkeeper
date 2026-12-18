@@ -280,6 +280,8 @@ mvn -DskipTests clean install
 
 ## 开源版与商业交付
 
+> 本仓商业交付方案（模块划分、价格、工期、验收口径与常见问题）：[docs/paid/商业交付方案-carkeeper.docx](docs/paid/商业交付方案-carkeeper.docx)
+
 Apache-2.0 开源，源码自由使用，这部分不收费。上面边界那节是实话：这是纯后端工程，没有可运行的前端，也没有建库 SQL 和容器编排，Seata / Elasticsearch / Kafka / XXL-Job 这些集成点只到代码与配置。
 
 要把它做成一套门店真能用的系统，差的正是这些：
