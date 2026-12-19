@@ -37,7 +37,7 @@ public class AppJwtUtil {
         return Jwts.builder()
                 .id(UUID.randomUUID().toString())
                 .issuedAt(new Date(currentTime))  //签发时间
-                .subject("xf-carkeeper-app")  //说明（原 heima 签发者）
+                .subject("xf-carkeeper-app")
                 .issuer("xf-carkeeper") //签发者信息
                 .audience().add("app").and()  //接收用户
                 .claims(claimMaps) //claim信息

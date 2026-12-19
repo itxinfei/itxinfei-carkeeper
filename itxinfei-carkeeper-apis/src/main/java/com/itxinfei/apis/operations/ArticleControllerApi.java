@@ -6,7 +6,7 @@ import com.itxinfei.model.common.dtos.ResponseResult;
 
 /**
  * article管理接口
- * @author heima
+ * @author itxinfei
  *
  */
 public interface ArticleControllerApi {

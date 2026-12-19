@@ -5,5 +5,5 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @EnableFeignClients(basePackages = "com.itxinfei.feigns")
-public class HeimaFeignAutoConfiguration {
+public class ItxinfeiFeignAutoConfiguration {
 }

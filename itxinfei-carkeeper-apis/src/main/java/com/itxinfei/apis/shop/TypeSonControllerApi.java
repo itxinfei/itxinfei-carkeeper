@@ -6,7 +6,7 @@ import com.itxinfei.model.shop.pojos.TypeSon;
 
 /**
  * typeSon管理接口
- * @author 心飞为你飞
+ * @author itxinfei
  *
  */
 public interface TypeSonControllerApi {

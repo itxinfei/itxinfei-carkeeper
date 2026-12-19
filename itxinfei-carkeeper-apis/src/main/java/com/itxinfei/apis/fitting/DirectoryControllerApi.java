@@ -6,7 +6,7 @@ import com.itxinfei.model.common.dtos.ResponseResult;
 
 /**
  * directory管理接口
- * @author author
+ * @author itxinfei
  *
  */
 public interface DirectoryControllerApi {

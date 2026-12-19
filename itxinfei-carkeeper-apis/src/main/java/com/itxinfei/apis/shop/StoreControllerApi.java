@@ -14,7 +14,7 @@ import java.io.IOException;
 
 /**
  * store管理接口
- * @author
+ * @author itxinfei
  *
  */
 public interface StoreControllerApi {

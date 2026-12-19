@@ -1,2 +1,2 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-com.heima.seata.config.DataSourcesProxyConfig
+com.itxinfei.seata.config.DataSourcesProxyConfig

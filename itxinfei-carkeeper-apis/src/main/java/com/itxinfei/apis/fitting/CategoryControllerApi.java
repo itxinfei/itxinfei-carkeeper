@@ -6,7 +6,7 @@ import com.itxinfei.model.common.dtos.ResponseResult;
 
 /**
  * category管理接口
- * @author author
+ * @author itxinfei
  *
  */
 public interface CategoryControllerApi {

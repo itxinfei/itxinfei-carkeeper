@@ -6,7 +6,7 @@ import com.itxinfei.model.shop.pojos.TypeParent;
 
 /**
  * typeParent管理接口
- * @author 心飞为你飞
+ * @author itxinfei
  *
  */
 public interface TypeParentControllerApi {

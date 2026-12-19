@@ -8,7 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 /**
  * brand管理接口
- * @author author
+ * @author itxinfei
  *
  */
 public interface BrandControllerApi {

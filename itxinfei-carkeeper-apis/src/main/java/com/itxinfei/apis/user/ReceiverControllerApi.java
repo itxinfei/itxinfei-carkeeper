@@ -4,7 +4,7 @@ import com.itxinfei.model.user.pojos.Receiver;
 
 /**
  * receiver管理接口
- * @author hjl
+ * @author itxinfei
  *
  */
 public interface ReceiverControllerApi {

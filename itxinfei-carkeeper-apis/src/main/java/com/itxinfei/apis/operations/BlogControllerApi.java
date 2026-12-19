@@ -6,7 +6,7 @@ import com.itxinfei.model.operations.dtos.BlogInfoDto;
 
 /**
  * blog管理接口
- * @author heima
+ * @author itxinfei
  *
  */
 public interface BlogControllerApi {

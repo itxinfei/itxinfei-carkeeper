@@ -7,7 +7,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 /**
  * chilcategory管理接口
- * @author author
+ * @author itxinfei
  *
  */
 public interface ChilcategoryControllerApi {

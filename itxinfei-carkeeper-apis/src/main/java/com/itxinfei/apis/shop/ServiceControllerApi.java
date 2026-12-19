@@ -7,7 +7,7 @@ import java.util.Map;
 
 /**
  * part管理接口
- * @author hjl
+ * @author itxinfei
  *
  */
 public interface ServiceControllerApi {

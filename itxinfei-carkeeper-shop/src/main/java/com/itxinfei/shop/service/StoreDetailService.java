@@ -8,7 +8,7 @@ import com.baomidou.mybatisplus.spring.service.IService;
  *  服务类
  * </p>
  *
- * @author JasonMotCrl
+ * @author itxinfei
  * @since 2021-01-31
  */
 public interface StoreDetailService extends IService<StoreDetail> {

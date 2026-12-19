@@ -7,7 +7,7 @@ import com.itxinfei.model.shop.pojos.Catalog;
 
 /**
  * catalog管理接口
- * @author 心飞为你飞
+ * @author itxinfei
  *
  */
 public interface CatalogControllerApi {

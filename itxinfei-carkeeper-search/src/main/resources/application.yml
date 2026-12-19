@@ -29,7 +29,7 @@ management:
 mybatis-plus:
   mapper-locations: classpath*:mapper/*.xml
   # 设置别名包扫描路径，通过该属性可以给包中的类注册别名
-  type-aliases-package: com.heima.model.search.pojos
+  type-aliases-package: com.itxinfei.model.search.pojos
 
 #自定义elasticsearch连接配置
 elasticsearch:

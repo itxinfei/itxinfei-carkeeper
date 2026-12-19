@@ -1,5 +1,5 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-  com.heima.common.knife4j.Swagger2Configuration,\
-  com.heima.common.exception.ExceptionCatch,\
-  com.heima.common.jackson.InitJacksonConfig,\
-  com.heima.common.json.MvcConfig
+  com.itxinfei.common.knife4j.Swagger2Configuration,\
+  com.itxinfei.common.exception.ExceptionCatch,\
+  com.itxinfei.common.jackson.InitJacksonConfig,\
+  com.itxinfei.common.json.MvcConfig

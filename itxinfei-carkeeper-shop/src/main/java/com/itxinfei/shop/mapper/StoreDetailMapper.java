@@ -9,7 +9,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  *  Mapper 接口
  * </p>
  *
- * @author JasonMotCrl
+ * @author itxinfei
  * @since 2021-01-31
  */
 public interface StoreDetailMapper extends BaseMapper<StoreDetail> {
