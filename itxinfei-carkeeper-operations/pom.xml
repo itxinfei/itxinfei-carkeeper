@@ -5,7 +5,7 @@
     <parent>
         <artifactId>itxinfei-carkeeper</artifactId>
         <groupId>com.itxinfei</groupId>
-        <version>1.0-SNAPSHOT</version>
+        <version>1.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -16,22 +16,22 @@
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-carkeeper-apis</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-carkeeper-model</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-carkeeper-common</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-carkeeper-stater</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
 
         <!-- Spring boot starter -->
@@ -48,7 +48,7 @@
         <dependency>
             <groupId>com.itxinfei</groupId>
             <artifactId>itxinfei-carkeeper-feign</artifactId>
-            <version>1.0-SNAPSHOT</version>
+            <version>1.0</version>
         </dependency>
             <!-- MyBatis-Plus（版本由父 POM 统一管理） -->
         <dependency>
