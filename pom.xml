@@ -51,7 +51,6 @@
         <mybatis.version>3.5.19</mybatis.version>
         <mybatis.spring.version>3.0.5</mybatis.spring.version>
         <mybatis.plus.version>3.5.18.1</mybatis.plus.version>
-        <pagehelper.version>1.2.3</pagehelper.version>
         <jsoup.version>1.24.1</jsoup.version>
         <jwt.version>0.13.0</jwt.version>
         <!-- fastjson2 兼容包：坐标不变、版本升 2.0.66，包名仍是 com.alibaba.fastjson（部署手册 §2） -->
@@ -166,11 +165,6 @@
                 <groupId>org.mybatis</groupId>
                 <artifactId>mybatis-spring</artifactId>
                 <version>${mybatis.spring.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.github.pagehelper</groupId>
-                <artifactId>pagehelper-spring-boot-starter</artifactId>
-                <version>${pagehelper.version}</version>
             </dependency>
             <!-- jsoup -->
             <dependency>
