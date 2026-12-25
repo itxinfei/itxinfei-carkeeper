@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-carkeeper/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-carkeeper/demo/admin/"><b>🖥 后台演示</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-carkeeper/demo/app/"><b>📱 车主端 H5</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-carkeeper/demo/tech/"><b>🔧 技师端</b></a>
+  <a href="https://itxinfei-carkeeper.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-carkeeper.pages.dev/demo/admin/"><b>🖥 后台演示</b></a> ·
+  <a href="https://itxinfei-carkeeper.pages.dev/demo/app/"><b>📱 车主端 H5</b></a> ·
+  <a href="https://itxinfei-carkeeper.pages.dev/demo/tech/"><b>🔧 技师端</b></a>
 </p>
 
 <p align="center">
