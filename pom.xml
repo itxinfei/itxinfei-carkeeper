@@ -57,7 +57,7 @@
         <fastjson.version>2.0.66</fastjson.version>
         <spring.jwt.version>1.0.9.RELEASE</spring.jwt.version>
         <!-- Boot Admin 4.0 线最高 4.0.4（Boot 4.0 只能 4.0.x） -->
-        <spring.boot.admin.version>4.0.4</spring.boot.admin.version>
+        <spring.boot.admin.version>4.2.0</spring.boot.admin.version>
         <!-- Spring Cloud 与 Alibaba 对齐 Boot 4.0.10 定版 -->
         <spring.cloud.version>2025.1.5</spring.cloud.version>
         <com.alibaba.cloud>2025.1.0.0</com.alibaba.cloud>
