@@ -12,7 +12,7 @@ import java.io.Serializable;
  * <p>
  * serviceOrderLog
  * </p>
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 @TableName("tb_service_order_log")
