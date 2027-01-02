@@ -34,7 +34,7 @@ public class SmsUtils {
             request.setSysAction("SendSms");
             request.putQueryParameter("RegionId", "cn-shanghai");
             request.putQueryParameter("PhoneNumbers", phoneNumbers);
-            request.putQueryParameter("SignName", "传智健康");
+            request.putQueryParameter("SignName", "心飞养车");
             request.putQueryParameter("TemplateCode", VALIDATE_CODE);
             request.putQueryParameter("TemplateParam", "{\"code\":\""+param+"\"}");
 
@@ -58,7 +58,7 @@ public class SmsUtils {
         request.setSysAction("SendSms");
         request.putQueryParameter("RegionId", "cn-shanghai");
         request.putQueryParameter("PhoneNumbers", phoneNumbers);
-        request.putQueryParameter("SignName", "传智健康");
+        request.putQueryParameter("SignName", "心飞养车");
         request.putQueryParameter("TemplateCode", ORDER_NOTICE);
         request.putQueryParameter("TemplateParam", "{\"code\":\""+param+"\"}");
         try {
